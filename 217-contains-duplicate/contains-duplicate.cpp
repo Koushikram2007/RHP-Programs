@@ -1,11 +1,14 @@
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
-        set<int> uni;
-        for (int i=0;i<nums.size();i++){
-            uni.insert(nums[i]);
+        sort(nums.begin(),nums.end());
+        if (nums.size()==1) return false;
+        if (nums[0]==nums[1]) return true;
+        for (int i=1;i<nums.size()-1;i++){
+            if (nums[i]==nums[i-1] || nums[i]==nums[i+1]){
+                return true;
+            }
         }
-        if (uni.size()==nums.size()) return false;
-        return true;
+        return false;
     }
 };
