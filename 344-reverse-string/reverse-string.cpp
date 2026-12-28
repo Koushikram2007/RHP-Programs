@@ -1,14 +1,15 @@
 class Solution {
 public:
     void reverseString(vector<char>& s) {
-        reverse(s.rbegin(),s.rend());
-        cout<<"[";
-        for (int i=0;i<s.size();i++){
-            if (i!=s.size()-1) cout<<s[i];
-            else{
-                cout<<s[i]<<",";
-            }
+        int n = s.size();
+        int left = 0;
+        int right = n-1;
+        while(left < right){
+            char ch = s[left];
+            s[left] = s[right];
+            s[right] = ch;
+            left++;
+            right--;
         }
-        cout<<"]";
     }
 };
